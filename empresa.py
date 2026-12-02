@@ -153,40 +153,41 @@ def mostrar_todos(empleados):
 
 
 
-# 1. insertar_elemento(datos)
-# 2. buscar_elemento(datos) 
-# 3. modificar_elemento(datos)
-# 4. eliminar_elemento(datos)
-# 5. mostrar_todos(datos)
-# 6. Salir
 
-while True:
-    print("\n========== MENÚ PRINCIPAL ==========" +
-      "\n\n1. Insertar empleado" +
-      "\n2. Buscar empleado" +
-      "\n3. Modificar empleado" +
-      "\n4. Eliminar empleado" +
-      "\n5. Mostrar todos los empleados" +
-      "\n6. Salir" +
-      "\n\n====================================")
-    opt = input("Escoje una opcion: ")
-    match opt:
-        case "1":
-            empleados = insertar_elemento(empleados)
-        case "2":
-            string = buscar_elemento(empleados)
-            print(string)
-        case "3":
-            empleados = modificar_elemento(empleados)
-        case "4":
-            empleados = eliminar_elemento(empleados)
-        case "5":
-            mostrar_todos(empleados)
-        case "6":
-            print("Saliendo del programa...")
-            break
-        case _:
-            print("Eso no es una opcion valida.")
-        
+def menu():
+    # 1. insertar_elemento(datos)
+    # 2. buscar_elemento(datos) 
+    # 3. modificar_elemento(datos)
+    # 4. eliminar_elemento(datos)
+    # 5. mostrar_todos(datos)
+    # 6. Salir
+    while True:
+        print("\n========== MENÚ PRINCIPAL ==========" +
+        "\n\n1. Insertar empleado" +
+        "\n2. Buscar empleado" +
+        "\n3. Modificar empleado" +
+        "\n4. Eliminar empleado" +
+        "\n5. Mostrar todos los empleados" +
+        "\n6. Salir" +
+        "\n\n====================================")
+        opt = input("Escoje una opcion: ")
+        match opt:
+            case "1":
+                empleados = insertar_elemento(empleados)
+            case "2":
+                string = buscar_elemento(empleados)
+                print(string)
+            case "3":
+                empleados = modificar_elemento(empleados)
+            case "4":
+                empleados = eliminar_elemento(empleados)
+            case "5":
+                mostrar_todos(empleados)
+            case "6":
+                print("Saliendo del programa...")
+                break
+            case _:
+                print("Eso no es una opcion valida.")
+            
 
-
+menu()
