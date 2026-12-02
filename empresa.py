@@ -32,12 +32,12 @@ def buscar_elemento(empleados):
         # Valida si la ID es int
         try:
             claveId = int(input("Escriba el Id del empleado que busca: "))
-        except ValueError:
+        except ValueError: # Para que no escribas algo que no sea un int
             print("Debe de escribir un número")
             continue
         try:
             nombre = empleados[claveId]
-        except KeyError:
+        except KeyError: # Excepción especifica por si no se encuentra una key en la biblioteca
             print("No existe ningún empleado con ese ID")
             continue
         # Devuelve un String para mostrarlo en pantalla luego.
@@ -55,7 +55,7 @@ def modificar_elemento(empleados):
         # Valida que exista la ID de empleado en el diccionario
         try:
             nombre = empleados[claveId]
-        except KeyError:
+        except KeyError: # Excepción especifica por si no se encuentra una key en la biblioteca
             print("No existe ningún empleado con ese ID")
             continue
         
@@ -65,11 +65,11 @@ def modificar_elemento(empleados):
         except ValueError:
             print("Debe de escribir un número")
             continue
-        # Bucle que te atrapa si no pones 1 o 2
+        # Bucle que te atrapa si no pones 1 o 2 (CONFIRMACIÓN para modificar el empleado seleccionado)
         while num not in (1, 2):
             try:
-                num = int(input(f"El nombre del empleado es {nombre}, ¿desea cambiarlo? Sí: 1  No: 2: "))
-            except ValueError:
+                num = int(input(f"El nombre del empleado es {nombre} con ID {claveId}, ¿desea cambiarlo? Sí: 1  No: 2: "))
+            except ValueError: # Para que no escribas algo que no sea un int
                 print("Debe de escribir un número")
                 continue
 
@@ -114,22 +114,22 @@ def eliminar_elemento(empleados):
         except ValueError:
             print("Debe de escribir un número")
             continue
-        # Bucle que te atrapa si no pones 1 o 2
+        # Bucle que te atrapa si no pones 1 o 2 (CONFIRMACIÓN CON LOS DATOS QUE DESEAS ELIMINAR)
         while num not in (1, 2):
             try:
-                num = int(input(f"El nombre del empleado es {nombre}, ¿desea eliminarlo? Sí: 1  No: 2: "))
-            except ValueError:
+                num = int(input(f"El nombre del empleado es {nombre} con ID {claveId}, ¿desea eliminarlo? Sí: 1  No: 2: "))
+            except ValueError: # Para que no escribas algo que no sea un int
                 print("Debe de escribir un número")
                 continue
 
-        if num == 1:
+        if num == 1: # Eliminar el nombre
             print("Vamos a eliminar el nombre")
 
             del empleados[claveId]
 
             print("Empleado", nombre, "eliminado correctamente!!!")
 
-        elif num == 2:
+        elif num == 2: # No eliminar el nombre
             print("No se eliminara el empleado")
         
         return empleados
@@ -158,7 +158,7 @@ def buscar_elemento_nom(empleados):
                     print(f"ID: {clave} | Nombre: {valor}") # Si hay, los muestra todos en pantalla
 
             if(count == 0):
-                print("No hay empleados con ese nombre")
+                print("No hay empleados con ese nombre") # Si no encuentra empleados con ese nombre, lo dice.
 
 
 
