@@ -167,10 +167,7 @@ def buscar_elemento_nom(empleados):
 def menu():
     
     empleados = {}
-    nombre = ""
-    id = 0
     opt = ""
-    salir = False
     # 1. insertar_elemento(datos)
     # 2. buscar_elemento(datos) 
     # 3. modificar_elemento(datos)
