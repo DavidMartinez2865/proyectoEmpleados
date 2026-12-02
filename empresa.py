@@ -1,20 +1,12 @@
 import re
 
-empleados = {}
-nombre = ""
-id = 0
-opt = ""
-salir = False
-
 #NOTAS
 
 
 
 def insertar_elemento(empleados):
         while True:
-
             valorNombre = input("Escriba un nombre: ")
-
             # Comprueba que no hayas escrito numeros en el nombre:
             if not re.match(r'^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]+$', valorNombre):
                 print("El nombre no puede contener numeros")
@@ -37,7 +29,6 @@ def insertar_elemento(empleados):
 
 def buscar_elemento(empleados):
     while True:
-
         # Valida si la ID es int
         try:
             claveId = int(input("Escriba el Id del empleado que busca: "))
@@ -151,10 +142,35 @@ def mostrar_todos(empleados):
         for clave, valor in empleados.items():
             print(f"ID: {clave} | Nombre: {valor}") # Si hay, los muestra todos en pantalla
 
+def buscar_elemento_nom(empleados):
+    count = 0   
+    valorNombre = input("Escriba un nombre: ")
+    # Comprueba que no hayas escrito numeros en el nombre:
+    if not re.match(r'^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]+$', valorNombre):
+        print("El nombre no puede contener numeros")
+    else:
+        if not empleados:
+            print("No hay empleados registrados") # Si no hay empleados, muestra este mensaje
+        else:
+            for clave, valor in empleados.items():
+                if(valor == valorNombre):
+                    count += 1
+                    print(f"ID: {clave} | Nombre: {valor}") # Si hay, los muestra todos en pantalla
+
+            if(count == 0):
+                print("No hay empleados con ese nombre")
+
+
 
 
 
 def menu():
+    
+    empleados = {}
+    nombre = ""
+    id = 0
+    opt = ""
+    salir = False
     # 1. insertar_elemento(datos)
     # 2. buscar_elemento(datos) 
     # 3. modificar_elemento(datos)
@@ -163,12 +179,13 @@ def menu():
     # 6. Salir
     while True:
         print("\n========== MENÚ PRINCIPAL ==========" +
-        "\n\n1. Insertar empleado" +
+        "\n1. Insertar empleado" +
         "\n2. Buscar empleado" +
         "\n3. Modificar empleado" +
         "\n4. Eliminar empleado" +
         "\n5. Mostrar todos los empleados" +
-        "\n6. Salir" +
+        "\n6. Buscar empleados por nombre" +
+        "\n7. Salir" +
         "\n\n====================================")
         opt = input("Escoje una opcion: ")
         match opt:
@@ -184,6 +201,8 @@ def menu():
             case "5":
                 mostrar_todos(empleados)
             case "6":
+                buscar_elemento_nom(empleados)
+            case "7":
                 print("Saliendo del programa...")
                 break
             case _:
