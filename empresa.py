@@ -168,12 +168,13 @@ def menu():
     
     empleados = {}
     opt = ""
-    # 1. insertar_elemento(datos)
-    # 2. buscar_elemento(datos) 
-    # 3. modificar_elemento(datos)
-    # 4. eliminar_elemento(datos)
-    # 5. mostrar_todos(datos)
-    # 6. Salir
+    # 1. insertar_elemento(empleados)
+    # 2. buscar_elemento(empleados) 
+    # 3. modificar_elemento(empleados)
+    # 4. eliminar_elemento(empleados)
+    # 5. mostrar_todos(empleados)
+    # 6. buscar_elemento_nom(empleados)
+    # 7. Salir
     while True:
         print("\n========== MENÚ PRINCIPAL ==========" +
         "\n1. Insertar empleado" +
